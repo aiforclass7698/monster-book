@@ -1,0 +1,94 @@
+/* ---- 全域設定 ---- */
+body {
+    font-family: "Noto Sans TC", sans-serif;
+    background: radial-gradient(circle at top, #111827, #000);
+    color: #e4e4e7;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+}
+
+/* ---- 左側怪獸列表 ---- */
+.sidebar {
+    width: 280px;
+    padding: 20px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0d1117, #020617);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    transition: 0.25s;
+    letter-spacing: 1px;
+}
+
+.sidebar button:hover {
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 6px #00eaff;
+}
+
+.sidebar button.active {
+    background: #00eaff;
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 14px #00eaff;
+}
+
+/* ---- 右側展示區 ---- */
+.main {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.viewer-container {
+    flex: 1;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.05);
+}
+
+/* ---- 資訊框 ---- */
+.info {
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+}
+
+.info h2 {
+    font-size: 28px;
+    color: #00eaff;
+    margin-top: 0;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.info .label {
+    margin-top: 8px;
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.info .value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+}

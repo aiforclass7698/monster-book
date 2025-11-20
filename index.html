@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<title>怪獸研究所圖鑑 | Monster Lab Pokédex v3.0</title>
+<script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        background: #0c0e12;
+        font-family: "微軟正黑體", sans-serif;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+        color: white;
+    }
+
+    /* 左側列表 */
+    .sidebar {
+        width: 280px;
+        background: #171d24;
+        border-right: 3px solid #3c4653;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .monster-btn {
+        width: 100%;
+        background: #222a33;
+        border: 2px solid #4b5a69;
+        padding: 10px;
+        margin-bottom: 6px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 17px;
+        color: #fff;
+        text-align: left;
+        transition: 0.2s;
+    }
+
+    .monster-btn:hover, .monster-btn.active {
+        background: #3fa9ff;
+        border-color: #aee0ff;
+        transform: scale(1.05);
+    }
+
+    /* 右側展示區 */
+    .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    model-viewer {
+        height: 60%;
+        width: 100%;
+        border-radius: 12px;
+        background: radial-gradient(circle, #13181e, #0a0d10);
+        border: 3px solid #4b5a69;
+    }
+
+    .info-box {
+        margin-top: 20px;
+        padding: 20px;
+        background: #1c222b;
+        border-radius: 12px;
+        border: 3px solid #4b5a69;
+    }
+
+    .info-title {
+        font-size: 26px;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #3fa9ff;
+        text-shadow: 0 0 10px #3fa9ff;
+    }
+
+    .stats {
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    .label {
+        color: #9ecbff;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- 左側怪獸清單 -->
+<div class="sidebar" id="monsterList"></div>
+
+<!-- 右側展示 -->
+<div class="content">
+    <model-viewer id="viewer" src="" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
+
+    <div class="info-box">
+        <div class="info-title" id="monsterName">請選擇怪獸</div>
+        <div class="stats" id="monsterInfo">等待載入...</div>
+    </div>
+</div>
+
+<script>
+const monsters = [
+  { name:"水龜獸", file:"water turtle 3d model.glb", type:"水系", rarity:"★★★☆", skill:"水盾衝擊" },
+  { name:"赤焰狐", file:"stylized fox 3d model.glb", type:"火系", rarity:"★★★★", skill:"火焰突刺" },
+  { name:"岩甲龜", file:"stone turtle 3d model.glb", type:"岩石系", rarity:"★★★", skill:"岩壁防禦" },
+  { name:"機械蟹", file:"robotic crab 3d model.glb", type:"金屬系", rarity:"★★★★★", skill:"雷射鉗擊" },
+  { name:"花草精靈", file:"plant creature 3d model.glb", type:"草系", rarity:"★★", skill:"藤蔓束縛" },
+  { name:"粉彩鳥", file:"pastel chick 3d model.glb", type:"一般系", rarity:"★★★", skill:"高速啄擊" },
+  { name:"螢光蛙", file:"neon frog 3d model.glb", type:"毒系", rarity:"★★★", skill:"酸液吐息" },
+  { name:"幽光貓", file:"glowing cat 3d model.glb", type:"光系", rarity:"★★★★", skill:"魂影斬" },
+  { name:"蒼炎龍", file:"dragon 3d model.glb", type:"龍系", rarity:"★★★★★", skill:"龍息咆哮" },
+  { name:"奇想松鼠", file:"cartoon squirrel 3d model.glb", type:"一般系", rarity:"★★★", skill:"堅果炸彈" },
+  { name:"鹿族精靈", file:"cartoon deer 3d model.glb", type:"自然系", rarity:"★★★", skill:"藤刺衝擊" },
+  { name:"寒霜兔", file:"blue bunny 3d model.glb", type:"冰系", rarity:"★★★☆", skill:"霜雪跳擊" }
+];
+
+const list = document.getElementById("monsterList");
+const viewer = document.getElementById("viewer");
+const nameBox = document.getElementById("monsterName");
+const infoBox = document.getElementById("monsterInfo");
+
+monsters.forEach((m,i)=>{
+    let btn = document.createElement("button");
+    btn.className = "monster-btn";
+    btn.textContent = `#${String(i+1).padStart(3,"0")} ${m.name}`;
+    
+    btn.onclick = () => {
+        viewer.src = m.file;
+        nameBox.textContent = m.name;
+        infoBox.innerHTML =
+            `<span class='label'>類型：</span>${m.type}<br>`+
+            `<span class='label'>稀有度：</span>${m.rarity}<br>`+
+            `<span class='label'>技能：</span>${m.skill}`;
+
+        document.querySelectorAll(".monster-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+    };
+
+    list.appendChild(btn);
+});
+
+// 預設顯示第一隻
+list.querySelector("button").click();
+</script>
+
+</body>
+</html>
